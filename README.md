@@ -2,14 +2,14 @@
 
 <br/>
 
-```
+<pre>
 ██████╗ ██╗███╗   ██╗███████╗██╗  ██╗██████╗ ██████╗ ███████╗███████╗███████╗
 ██╔══██╗██║████╗  ██║██╔════╝╚██╗██╔╝██╔══██╗██╔══██╗██╔════╝██╔════╝██╔════╝
 ██║  ██║██║██╔██╗ ██║█████╗   ╚███╔╝ ██████╔╝██████╔╝█████╗  ███████╗███████╗
 ██║  ██║██║██║╚██╗██║██╔══╝   ██╔██╗ ██╔═══╝ ██╔══██╗██╔══╝  ╚════██║╚════██║
 ██████╔╝██║██║ ╚████║███████╗██╔╝ ██╗██║     ██║  ██║███████╗███████║███████║
 ╚═════╝ ╚═╝╚═╝  ╚═══╝╚══════╝╚═╝  ╚═╝╚═╝     ╚═╝  ╚═╝╚══════╝╚══════╝╚══════╝
-```
+</pre>
 
 <h3>🍽️ Restaurant Management Backend API</h3>
 
@@ -50,14 +50,14 @@
 
 Whether you're building a customer-facing ordering app, a restaurant admin dashboard, or a multi-tenant SaaS dining platform, DineXpress gives you a rock-solid foundation to build on.
 
-```
-What DineXpress handles:
-
-  🧑 Users & Auth    →   Register, login, JWT issuance, role enforcement
-  🏪 Restaurants     →   CRUD, listing, filtering by cuisine / location
-  🥘 Menu            →   Items, categories, pricing, availability toggling
-  📦 Orders          →   Placement, status tracking, order history
-```
+<div align="center">
+<pre>
+  🧑  Users & Auth    →   Register, login, JWT issuance, role enforcement
+  🏪  Restaurants     →   CRUD, listing, filtering by cuisine / location
+  🥘  Menu            →   Items, categories, pricing, availability toggling
+  📦  Orders          →   Placement, status tracking, order history
+</pre>
+</div>
 
 ---
 
@@ -78,7 +78,8 @@ What DineXpress handles:
 
 ## 🏗️ Architecture
 
-```
+<div align="center">
+<pre>
 ┌─────────────────────────────────────────────────────────────────┐
 │                        Client / Frontend                        │
 │              (Browser, Mobile App, Postman, etc.)               │
@@ -104,15 +105,17 @@ What DineXpress handles:
 │  └────────────────────────────────────────────────┬──────────┘ │
 └───────────────────────────────────────────────────┼─────────────┘
                                                     │
-                 ┌──────────────────────────────────▼──────────────────────────┐
-                 │                          MongoDB                             │
-                 │    users  │  restaurants  │  menuitems  │  orders            │
-                 └─────────────────────────────────────────────────────────────┘
-```
+           ┌────────────────────────────────────────▼─────────────────────────┐
+           │                          MongoDB                                  │
+           │       users  │  restaurants  │  menuitems  │  orders              │
+           └──────────────────────────────────────────────────────────────────┘
+</pre>
+</div>
 
 ### Request Lifecycle
 
-```
+<div align="center">
+<pre>
 Incoming Request
       │
       ├──▶ [1] CORS Middleware       → Validate origin header
@@ -123,13 +126,15 @@ Incoming Request
       ├──▶ [6] catchAsyncErrors()    → Wrap async handler safely
       ├──▶ [7] Controller Logic      → Business logic + DB operations
       └──▶ [8] JSON Response  ──OR── [9] Error Middleware → Formatted error
-```
+</pre>
+</div>
 
 ---
 
 ## 🛠️ Tech Stack
 
-```
+<div align="center">
+<pre>
 ┌──────────────────────────────────────────────────────┐
 │  Runtime         Node.js  v14+                       │
 │  Framework       Express  v5.2.1                     │
@@ -140,7 +145,8 @@ Incoming Request
 │  Config          dotenv                              │
 │  Dev Server      nodemon                             │
 └──────────────────────────────────────────────────────┘
-```
+</pre>
+</div>
 
 ---
 
@@ -156,8 +162,6 @@ Incoming Request
 | Git | Any | [git-scm.com](https://git-scm.com/) |
 
 > **Tip:** Use [MongoDB Atlas](https://www.mongodb.com/atlas) for a free cloud-hosted database — no local installation needed.
-
----
 
 ### Installation
 
@@ -302,8 +306,6 @@ DineXpress/
 }
 ```
 
----
-
 #### `POST /api/users/login` — Login
 
 **Request Body:**
@@ -321,8 +323,6 @@ DineXpress/
   "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
 }
 ```
-
----
 
 #### `GET /api/users/me` — Get current user `🔒 Auth`
 
@@ -353,7 +353,7 @@ DineXpress/
 | `PUT` | `/api/restaurants/:id` | Update restaurant details | 🔒 Admin |
 | `DELETE` | `/api/restaurants/:id` | Delete a restaurant | 🔒 Admin |
 
-**`GET /api/restaurants` — Supported Query Params:**
+**Supported Query Parameters for `GET /api/restaurants`:**
 
 | Param | Type | Description | Example |
 |-------|------|-------------|---------|
@@ -437,10 +437,13 @@ DineXpress/
 ```
 
 **Order Status Flow:**
-```
+
+<div align="center">
+<pre>
 pending → confirmed → preparing → out_for_delivery → delivered
                                                     ↘ cancelled
-```
+</pre>
+</div>
 
 **`GET /api/orders/:id` — Response:**
 ```json
@@ -466,7 +469,8 @@ pending → confirmed → preparing → out_for_delivery → delivered
 
 ### JWT Auth Flow
 
-```
+<div align="center">
+<pre>
 ┌─────────┐                      ┌──────────────┐           ┌─────────┐
 │  Client │                      │  DineXpress  │           │ MongoDB │
 └────┬────┘                      └──────┬───────┘           └────┬────┘
@@ -490,7 +494,8 @@ pending → confirmed → preparing → out_for_delivery → delivered
      │                                  │  authorizeRole check   │
      │  200 OK { orders: [...] }        │                        │
      │ ◀─────────────────────────────── │                        │
-```
+</pre>
+</div>
 
 ### Role Permissions Matrix
 
@@ -550,11 +555,9 @@ export const getRestaurant = catchAsyncErrors(async (req, res, next) => {
 });
 ```
 
----
-
 ### `authorizeRole.js`
 
-Factory middleware that accepts one or more allowed roles. Mount it after `isAuthenticated`.
+Factory middleware that accepts one or more allowed roles. Mount after `isAuthenticated`.
 
 ```js
 // Admin only
@@ -563,27 +566,26 @@ router.delete('/:id', isAuthenticated, authorizeRole('admin'), deleteRestaurant)
 // Admin or staff
 router.patch('/:id/status', isAuthenticated, authorizeRole('admin', 'staff'), updateOrderStatus);
 
-// Everyone logged in (no role restriction)
+// Any logged-in user
 router.get('/my', isAuthenticated, getMyOrders);
 ```
 
----
-
 ### `error.js` — Global Error Handler
 
-All error types are caught and formatted into a consistent response shape.
+All errors are caught here and returned as a consistent JSON shape.
 
 ```js
-// Throw a custom error anywhere in the app
+// Throw a custom error from any controller
 throw new ApiError('Restaurant not found', 404);
 
-// Mongoose CastError (bad ObjectId) → auto-handled
-// Mongoose ValidationError (missing required field) → auto-handled
-// Duplicate key error (email already exists) → auto-handled
-// JWT errors (invalid / expired) → auto-handled
+// Auto-handled by error.js:
+// → Mongoose CastError (bad ObjectId)
+// → Mongoose ValidationError (missing required field)
+// → Duplicate key error (email already in use)
+// → JWT errors (invalid or expired token)
 ```
 
-**Unified error response shape:**
+**Unified error response:**
 ```json
 {
   "success": false,
@@ -642,7 +644,7 @@ node test.js
 ### Testing with `curl`
 
 ```bash
-# Register a new user
+# Register
 curl -X POST http://localhost:8000/api/users/register \
   -H "Content-Type: application/json" \
   -d '{"name":"Test User","email":"test@example.com","password":"Test@1234"}'
@@ -652,97 +654,65 @@ curl -X POST http://localhost:8000/api/users/login \
   -H "Content-Type: application/json" \
   -d '{"email":"test@example.com","password":"Test@1234"}'
 
-# Access a protected route (paste your token)
+# Protected route
 curl http://localhost:8000/api/users/me \
   -H "Authorization: Bearer YOUR_TOKEN_HERE"
 
-# Get all restaurants (public)
-curl http://localhost:8000/api/restaurants
-
-# Place an order (replace token and IDs)
+# Place an order
 curl -X POST http://localhost:8000/api/orders \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer YOUR_TOKEN_HERE" \
-  -d '{
-    "restaurant": "RESTAURANT_ID",
-    "items": [{ "menuItem": "ITEM_ID", "quantity": 2 }],
-    "deliveryAddress": "42 Neem Street, Bhopal",
-    "paymentMethod": "cash"
-  }'
+  -d '{"restaurant":"RESTAURANT_ID","items":[{"menuItem":"ITEM_ID","quantity":2}],"deliveryAddress":"42 Neem Street","paymentMethod":"cash"}'
 ```
 
 ### Recommended Tools
 
-- **[Postman](https://www.postman.com/)** — Full-featured GUI for API testing, supports environment variables and auto-token injection
-- **[Thunder Client](https://marketplace.visualstudio.com/items?itemName=rangav.vscode-thunder-client)** — Lightweight API client built directly into VS Code
-- **[REST Client](https://marketplace.visualstudio.com/items?itemName=humao.rest-client)** — Send requests from `.http` files inside VS Code
+- **[Postman](https://www.postman.com/)** — Full-featured GUI for API testing with environment variable support
+- **[Thunder Client](https://marketplace.visualstudio.com/items?itemName=rangav.vscode-thunder-client)** — Lightweight API client built into VS Code
+- **[REST Client](https://marketplace.visualstudio.com/items?itemName=humao.rest-client)** — Send requests directly from `.http` files in VS Code
 
 ---
 
 ## 🚢 Deployment
 
-### Option 1: Render *(Recommended — Free Tier Available)*
+### Option 1: Render *(Free Tier Available)*
 
 1. Push your code to GitHub
-2. Go to [render.com](https://render.com) → **New Web Service**
-3. Connect your GitHub repo and configure:
+2. Go to [render.com](https://render.com) → **New Web Service** → Connect your repo
+3. Set build & start commands:
    - **Build Command:** `cd backend && npm install`
    - **Start Command:** `cd backend && node server.js`
-4. Add environment variables in Render's dashboard:
-   ```
-   MONGODB_URI  =  your_atlas_connection_string
-   JWT_SECRET   =  your_generated_secret
-   NODE_ENV     =  production
-   PORT         =  8000
-   ```
-
----
+4. Add environment variables in Render's dashboard
 
 ### Option 2: Railway
 
 ```bash
-# Install Railway CLI
 npm install -g @railway/cli
-
-# Login and initialize project
-railway login
-railway init
-
-# Set environment variables
+railway login && railway init
 railway variables set MONGODB_URI=... JWT_SECRET=... NODE_ENV=production
-
-# Deploy
 railway up
 ```
-
----
 
 ### Option 3: VPS / DigitalOcean (Ubuntu)
 
 ```bash
-# Install Node.js on the server
+# Install Node.js
 curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
 sudo apt-get install -y nodejs
 
-# Clone and install dependencies
+# Clone and install
 git clone https://github.com/Jaidhuria/DINEXPRESS.git
-cd DineXpress/backend
-npm install --production
+cd DineXpress/backend && npm install --production
 
-# Use PM2 for process management
+# Run with PM2
 npm install -g pm2
 pm2 start server.js --name "dinexpress"
 pm2 save && pm2 startup
-
-# Set up Nginx as a reverse proxy (optional but recommended)
-# proxy_pass http://localhost:8000 → your domain with SSL
 ```
 
 ---
 
 ## 🔒 Security Best Practices
-
-The following packages are strongly recommended for production:
 
 ```bash
 npm install helmet express-rate-limit express-mongo-sanitize xss-clean
@@ -754,43 +724,35 @@ import rateLimit from 'express-rate-limit';
 import mongoSanitize from 'express-mongo-sanitize';
 import xss from 'xss-clean';
 
-// Set security HTTP headers
-app.use(helmet());
+app.use(helmet());                // Security HTTP headers
+app.use(mongoSanitize());         // Block NoSQL injection
+app.use(xss());                   // Sanitize HTML/JS in input
 
-// Sanitize NoSQL injection attempts
-app.use(mongoSanitize());
-
-// Sanitize XSS (user input containing HTML/JS)
-app.use(xss());
-
-// Rate-limit auth routes (100 req / 15 min per IP)
 const limiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 100 });
-app.use('/api/users/login', limiter);
+app.use('/api/users/login', limiter);    // Rate-limit auth routes
 app.use('/api/users/register', limiter);
 ```
 
-Additional hardening checklist:
+**Hardening checklist:**
 
-- [x] Passwords hashed with `bcryptjs` (already in place)
-- [x] JWT secrets stored in `.env` (never hardcoded)
+- [x] Passwords hashed with `bcryptjs`
+- [x] JWT secrets stored in `.env`
 - [ ] Add `helmet()` for security headers
 - [ ] Add `express-rate-limit` on auth routes
-- [ ] Add `express-mongo-sanitize` for NoSQL injection
-- [ ] Serve over HTTPS in production (use a cloud provider or Let's Encrypt)
-- [ ] Set `NODE_ENV=production` to suppress stack traces in error responses
+- [ ] Add `express-mongo-sanitize` against NoSQL injection
+- [ ] Serve over HTTPS in production
+- [ ] Set `NODE_ENV=production` to suppress stack traces in responses
 
 ---
 
 ## 🗺️ Roadmap
-
-Planned features for upcoming releases:
 
 - [ ] **v1.1** — Full-text search on restaurant names and menu items
 - [ ] **v1.2** — Image upload via Cloudinary (restaurant & menu item photos)
 - [ ] **v1.3** — Review & rating system for restaurants and menu items
 - [ ] **v1.4** — Real-time order status updates with Socket.io
 - [ ] **v1.5** — Payment gateway integration (Razorpay / Stripe)
-- [ ] **v1.6** — Email notifications (order confirmation, status updates via Nodemailer)
+- [ ] **v1.6** — Email notifications via Nodemailer (order confirmation, status updates)
 - [ ] **v2.0** — Multi-tenant support (each restaurant owner manages their own space)
 - [ ] **v2.1** — Admin analytics dashboard (revenue, orders/day, popular items)
 - [ ] **v2.2** — Swagger / OpenAPI documentation auto-generation
@@ -802,67 +764,48 @@ Planned features for upcoming releases:
 ## 🐛 Troubleshooting & FAQ
 
 **MongoDB connection fails on startup**
-> Ensure MongoDB is running locally (`mongod`) or that your Atlas connection string is correct and your IP is whitelisted in Atlas Network Access.
+> Ensure MongoDB is running locally (`mongod`) or your Atlas URI is correct and your IP is whitelisted under Atlas Network Access.
 
 **JWT token is always invalid**
-> `JWT_SECRET` must be identical between token signing and verification. Changing this secret invalidates all previously issued tokens.
+> `JWT_SECRET` must be identical at token signing and verification. Changing it invalidates all existing tokens.
 
 **CORS error from the browser**
-> Set `CLIENT_URL` in `config.env` to match your frontend's exact origin — including the port (e.g. `http://localhost:3000`). No trailing slash.
+> Set `CLIENT_URL` in `config.env` to your frontend's exact origin including the port (e.g. `http://localhost:3000`). No trailing slash.
 
 **`Cannot find module` errors after cloning**
 > Run `npm install` inside the `backend/` directory, not the project root.
 
 **`req.user` is undefined in a controller**
-> The `isAuthenticated` middleware wasn't mounted before your route. Check route definition order in your router file.
+> The `isAuthenticated` middleware wasn't mounted before the route. Check the order in your router file.
 
 ---
 
 ## 🤝 Contributing
 
-Contributions are what make open source amazing — any contribution you make is greatly appreciated.
-
-**Before contributing:**
-- Check existing [issues](https://github.com/Jaidhuria/DINEXPRESS/issues) and [pull requests](https://github.com/Jaidhuria/DINEXPRESS/pulls)
-- Read this README to understand the project's structure and conventions
-
-**Steps:**
-
 1. Fork the repository
-2. Create a feature branch
-   ```bash
-   git checkout -b feature/add-reviews-endpoint
+2. Create a feature branch — `git checkout -b feature/your-feature-name`
+3. Commit with clear messages following [Conventional Commits](https://www.conventionalcommits.org/):
    ```
-3. Make your changes with clear commits
-   ```bash
-   git commit -m "feat(orders): add cancel order endpoint"
-   git commit -m "fix(auth): handle expired token gracefully"
-   git commit -m "docs: update API routes table"
+   feat(orders): add cancel order endpoint
+   fix(auth): handle expired token gracefully
+   docs: update API routes table
    ```
-4. Push your branch
-   ```bash
-   git push origin feature/add-reviews-endpoint
-   ```
-5. Open a Pull Request with a clear title and description of what changed and why
-
-### Commit Message Convention
-
-We follow [Conventional Commits](https://www.conventionalcommits.org/):
+4. Push and open a Pull Request with a clear description
 
 | Prefix | Use For |
 |--------|---------|
 | `feat:` | New features |
 | `fix:` | Bug fixes |
-| `docs:` | Documentation updates |
-| `refactor:` | Code restructuring (no behavior change) |
-| `test:` | Adding or updating tests |
-| `chore:` | Dependency updates, config, tooling |
+| `docs:` | Documentation |
+| `refactor:` | Code restructuring |
+| `test:` | Tests |
+| `chore:` | Tooling / dependencies |
 
 ---
 
 ## 📝 License
 
-This project is licensed under the **ISC License**. See the [LICENSE](LICENSE) file for full details.
+This project is licensed under the **ISC License**. See the [LICENSE](LICENSE) file for details.
 
 ---
 
